@@ -1,0 +1,52 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: notes-assistant-backend
+    env_file:
+      - .env.example
+    environment:
+      - NEO4J_URI=bolt://neo4j:7687
+      - CHROMA_HOST=chromadb
+      - CHROMA_PORT=8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      - chromadb
+      - neo4j
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    container_name: notes-assistant-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+  chromadb:
+    image: chromadb/chroma:0.5.23
+    container_name: notes-assistant-chromadb
+    ports:
+      - "8001:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+
+  neo4j:
+    image: neo4j:5-community
+    container_name: notes-assistant-neo4j
+    environment:
+      - NEO4J_AUTH=neo4j/password
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+
+volumes:
+  chroma_data:
+  neo4j_data:

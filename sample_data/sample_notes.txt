@@ -1,0 +1,9 @@
+Graph RAG combines retrieval augmented generation with a knowledge graph.
+Students often upload notes in many formats: PDF handouts, typed markdown notes, screenshots of slides, and audio lecture recordings.
+The assistant extracts text, splits it into chunks, creates embeddings, and stores those vectors in ChromaDB.
+When a student asks a question, the system embeds the query and retrieves the most relevant chunks.
+The knowledge graph stores relationships between documents and concepts such as embeddings, vector search, multimodal processing, transcription, OCR, and retrieval.
+Graph retrieval helps students see how ideas are connected across multiple notes.
+If an LLM API key is unavailable, the fallback answer generator summarizes the retrieved chunks and includes source citations.
+Neo4j provides graph persistence in Docker, but the backend also includes an in-memory graph fallback for local development.
+This design makes the project demo-friendly and resilient in classrooms where paid APIs may not be available.
